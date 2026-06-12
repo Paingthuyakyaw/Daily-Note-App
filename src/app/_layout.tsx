@@ -1,15 +1,15 @@
 import 'react-native-gesture-handler';
 
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import { Stack } from 'expo-router';
 import { HeroUINativeProvider } from 'heroui-native';
 import { useEffect, useState } from 'react';
-import { StyleSheet, useColorScheme } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import '@/global.css';
 
 import { QueryProvider } from '@/providers/query-provider';
+import { AppThemeProvider } from '@/providers/theme-provider';
 import { selectIsAuthenticated, useBoundStore } from '@/store/client/use-store';
 
 function RootNavigator() {
@@ -41,15 +41,13 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <GestureHandlerRootView style={styles.root}>
       <QueryProvider>
         <HeroUINativeProvider>
-          <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+          <AppThemeProvider>
             <RootNavigator />
-          </ThemeProvider>
+          </AppThemeProvider>
         </HeroUINativeProvider>
       </QueryProvider>
     </GestureHandlerRootView>

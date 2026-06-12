@@ -1,6 +1,7 @@
 import { Card } from 'heroui-native';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { useTheme } from '@/hooks/use-theme';
 import type { GrammarMatch } from '@/types/grammar';
 
 const MAX_REPLACEMENTS = 4;
@@ -11,24 +12,29 @@ type GrammarMatchCardProps = {
 };
 
 export function GrammarMatchCard({ match, index }: GrammarMatchCardProps) {
+  const theme = useTheme();
   const suggestions = match.replacements.slice(0, MAX_REPLACEMENTS);
 
   return (
     <Card className="gap-2">
       <View style={styles.header}>
-        <View style={styles.badge}>
+        <View style={[styles.badge, { backgroundColor: theme.badge }]}>
           <Text style={styles.badgeText}>{index + 1}</Text>
         </View>
-        <Text style={styles.shortMessage}>{match.shortMessage}</Text>
+        <Text style={[styles.shortMessage, { color: theme.text }]}>{match.shortMessage}</Text>
       </View>
-      <Text style={styles.message}>{match.message}</Text>
+      <Text style={[styles.message, { color: theme.message }]}>{match.message}</Text>
       {suggestions.length > 0 ? (
         <View style={styles.suggestions}>
-          <Text style={styles.suggestionsLabel}>Suggestions</Text>
+          <Text style={[styles.suggestionsLabel, { color: theme.suggestionsLabel }]}>
+            Suggestions
+          </Text>
           <View style={styles.chipRow}>
             {suggestions.map((replacement) => (
-              <View key={replacement} style={styles.chip}>
-                <Text style={styles.chipText}>{replacement}</Text>
+              <View
+                key={replacement}
+                style={[styles.chip, { backgroundColor: theme.chipBackground }]}>
+                <Text style={[styles.chipText, { color: theme.chipText }]}>{replacement}</Text>
               </View>
             ))}
           </View>
@@ -45,7 +51,6 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   badge: {
-    backgroundColor: '#7c3aed',
     minWidth: 22,
     borderRadius: 11,
     paddingVertical: 2,
@@ -62,11 +67,9 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '600',
-    color: '#1c1917',
   },
   message: {
     fontSize: 14,
-    color: '#57534e',
     lineHeight: 20,
   },
   suggestions: {
@@ -76,7 +79,6 @@ const styles = StyleSheet.create({
   suggestionsLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#78716c',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
@@ -86,7 +88,6 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   chip: {
-    backgroundColor: '#ede9fe',
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
@@ -94,6 +95,5 @@ const styles = StyleSheet.create({
   chipText: {
     fontSize: 14,
     fontWeight: '500',
-    color: '#5b21b6',
   },
 });
